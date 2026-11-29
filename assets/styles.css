@@ -4,7 +4,7 @@ body {
   line-height: 1.55;
 }
 
-.site-footer, .link-shell {
+.link-shell {
   width: min(860px, calc(100% - 44px));
   margin-inline: auto;
 }
@@ -218,7 +218,7 @@ a:focus-visible {
 }
 
 @media (max-width: 720px) {
-  .site-footer, .link-shell {
+  .link-shell {
     width: min(100% - 28px, 860px);
   }
 
