@@ -196,3 +196,19 @@ a:focus-visible {
   .personal-pages a { border:0; }
   .personal-pages a + a { border-top:1px solid var(--line); }
 }
+
+.link-group mark { color:var(--ink); background:var(--mark); }
+@media (min-width:55rem) and (min-height:35rem) {
+  .link-group h2 {
+    align-self:start;
+    position:sticky;
+    top:6.5rem;
+    padding-top:.5rem;
+    border-top:2px solid var(--blue);
+    font-size:1.2rem;
+  }
+  .link-group { column-gap:clamp(2rem,4vw,3.5rem); }
+  .link-entry { gap:.45rem 1.5rem; }
+  .link-host { font-size:.875rem; }
+  .link-description { text-align:start; text-wrap:pretty; }
+}

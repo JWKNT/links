@@ -96,3 +96,17 @@ test("identity is plain text without a repeated collection description", async (
   assert.match(html, /<h1 class="site-title" id="page-title">Links<\/h1>/);
   assert.doesNotMatch(html, /<p>A personal collection of links and notes\.<\/p>/);
 });
+
+test('highlight preserves original accents and treats markup as text', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const source = await readFile(new URL('../assets/app.js', import.meta.url), 'utf8');
+  const helpers = ['normalize', 'highlight'].map(name => source.match(new RegExp('function ' + name + '[\\s\\S]*?\\n  }'))[0]);
+  const pieces = [];
+  const example = '<b>Résumé</b>, re\u0301sume\u0301 and ﬂowers';
+  runInNewContext(helpers.join('\n') + '\nhighlight(node, example, ["resume", "flowers"])', {
+    example, node: {append: item => pieces.push(item)},
+    document: {createElement: tag => { assert.equal(tag, 'mark'); return {}; }},
+  });
+  assert.equal(pieces.map(x => x.textContent ?? x).join(''), example);
+  assert.deepEqual(pieces.filter(x => x.textContent).map(x => x.textContent), ['Résumé', 're\u0301sume\u0301', 'ﬂowers']);
+});

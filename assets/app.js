@@ -46,8 +46,7 @@
     };
   }
 
-  function visibleLinks() {
-    const terms = normalize(state.query).split(/\s+/).filter(Boolean);
+  function visibleLinks(terms) {
     const matches = state.links.filter((link) => {
       if (state.category && link.category !== state.category) return false;
       return terms.every((term) => link.search.includes(term));
@@ -64,19 +63,57 @@
     return matches;
   }
 
-  function makeEntry(link) {
+  // Map matches back to the displayed letters. Accents can disappear, and
+  // a ligature can expand to several characters in the search index.
+  function highlight(node, text, terms) {
+    if (!terms.length || !text) {
+      node.textContent = text;
+      return;
+    }
+    const key = normalize(text);
+    const hits = new Uint8Array(key.length);
+    for (const term of terms) {
+      for (let i = key.indexOf(term); i >= 0; i = key.indexOf(term, i + term.length)) {
+        hits.fill(1, i, i + term.length);
+      }
+    }
+    if (!hits.includes(1)) {
+      node.textContent = text;
+      return;
+    }
+    const parts = [];
+    let offset = 0;
+    for (const [letter] of text.matchAll(/.\p{M}*/gsu)) {
+      const end = offset + normalize(letter).length;
+      const matched = hits.subarray(offset, end).includes(1);
+      if (matched !== parts.at(-1)?.matched) parts.push({ matched, value: "" });
+      parts.at(-1).value += letter;
+      offset = end;
+    }
+    for (const { matched, value } of parts) {
+      if (!matched) node.append(value);
+      else {
+        const mark = document.createElement("mark");
+        mark.textContent = value;
+        node.append(mark);
+      }
+    }
+  }
+
+  function makeEntry(link, terms) {
     const fragment = elements.linkTemplate.content.cloneNode(true);
     const anchor = fragment.querySelector(".link-title");
     anchor.href = link.url;
-    anchor.textContent = link.title;
-    fragment.querySelector(".link-description").textContent = link.description;
-    fragment.querySelector(".link-host").textContent = link.host;
+    highlight(anchor, link.title, terms);
+    highlight(fragment.querySelector(".link-description"), link.description, terms);
+    highlight(fragment.querySelector(".link-host"), link.host, terms);
     return fragment;
   }
 
   function renderNow() {
     renderQueued = false;
-    const matches = visibleLinks();
+    const terms = normalize(state.query).split(/\s+/).filter(Boolean);
+    const matches = visibleLinks(terms);
     const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
     state.page = Math.min(state.page, pageCount);
     const start = (state.page - 1) * PAGE_SIZE;
@@ -88,12 +125,12 @@
     for (const link of pageLinks) {
       if (link.category !== activeCategory) {
         const group = elements.categoryTemplate.content.cloneNode(true);
-        group.querySelector("h2").textContent = link.category;
+        highlight(group.querySelector("h2"), link.category, terms);
         activeList = group.querySelector("ol");
         root.append(group);
         activeCategory = link.category;
       }
-      activeList.append(makeEntry(link));
+      activeList.append(makeEntry(link, terms));
     }
 
     elements.list.replaceChildren(root);
