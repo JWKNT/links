@@ -14,7 +14,7 @@
     list: document.querySelector("#link-list"),
     empty: document.querySelector("#empty-state"),
     status: document.querySelector("#result-status"),
-    total: document.querySelector("#total-count"),
+    accounts: document.querySelector("#accounts-link"),
     pagination: document.querySelector("#pagination"),
     previous: document.querySelector("#previous-page"),
     next: document.querySelector("#next-page"),
@@ -97,6 +97,7 @@
 
     elements.list.replaceChildren(root);
     elements.empty.hidden = matches.length !== 0;
+    elements.status.hidden = matches.length === 0;
     elements.status.textContent = matches.length === 0
       ? "0 links"
       : `${matches.length.toLocaleString()} ${matches.length === 1 ? "link" : "links"}${matches.length > PAGE_SIZE ? ` · showing ${(start + 1).toLocaleString()}–${Math.min(start + PAGE_SIZE, matches.length).toLocaleString()}` : ""}`;
@@ -130,8 +131,9 @@
 
   async function load() {
     elements.retry.hidden = true;
-    elements.total.textContent = "Loading…";
-    elements.status.textContent = "Loading the link collection…";
+    elements.empty.hidden = true;
+    elements.status.hidden = false;
+    elements.status.textContent = "Loading links…";
     try {
       const response = await fetch("data/links.json");
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -145,9 +147,7 @@
         : "No links match this view.";
       elements.emptyReset.hidden = state.links.length === 0;
       elements.controls.hidden = state.links.length === 0;
-      elements.status.hidden = state.links.length === 0;
-      // An empty collection states that once, in the message. It needs no count of zero.
-      elements.total.closest(".intro").hidden = state.links.length === 0;
+      elements.accounts.hidden = state.links.length !== 0;
 
       const options = document.createDocumentFragment();
       const counts = new Map();
@@ -160,11 +160,10 @@
       }
       elements.category.append(options);
       window.JehlpUI?.enhance(elements.category);
-      elements.total.textContent = `${state.links.length.toLocaleString()} ${state.links.length === 1 ? "link" : "links"} · ${state.categories.length.toLocaleString()} ${state.categories.length === 1 ? "category" : "categories"}`;
       renderNow();
     } catch (error) {
-      elements.total.textContent = "Unavailable";
-      elements.status.textContent = "The link collection could not be loaded.";
+      elements.status.hidden = true;
+      elements.accounts.hidden = true;
       elements.empty.hidden = false;
       elements.empty.querySelector("p").textContent = `The link collection could not be loaded (${error.message}).`;
       elements.emptyReset.hidden = true;
@@ -190,7 +189,7 @@
     await load();
     if (!elements.retry.hidden) elements.retry.focus();
     else if (!elements.controls.hidden) elements.search.focus();
-    else elements.list.focus();
+    else elements.accounts.focus();
   });
   elements.previous.addEventListener("click", () => {
     state.page -= 1;

@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-links">
   </head>
   <body>
     <a class="skip-link" href="#link-list">Skip to links</a>
@@ -35,22 +35,18 @@
     </header>
 
     <main class="link-shell">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="total" id="total-count" aria-live="polite">Loading…</p>
-      </section>
-
       <section class="controls" aria-label="Search and sorting controls" hidden>
         <label class="search-control" for="link-search">
-          <span>Search</span>
-          <input id="link-search" type="search" autocomplete="off" placeholder="Title, description, category, or URL" spellcheck="false">
+          <span class="sr-only">Search links</span>
+          <input id="link-search" type="search" autocomplete="off" placeholder="Search titles, notes, categories or URLs" spellcheck="false">
           <kbd>⌘K</kbd>
         </label>
         <label for="category-select">
-          <span>Category</span>
+          <span class="sr-only">Category</span>
           <select id="category-select" data-ui-select><option value="">All categories</option></select>
         </label>
         <label for="sort-select">
-          <span>Sort</span>
+          <span class="sr-only">Sort</span>
           <select id="sort-select" data-ui-select>
             <option value="document">Document order</option>
             <option value="category">Category A–Z</option>
@@ -64,7 +60,8 @@
       <div id="link-list" tabindex="-1"></div>
 
       <div class="empty-state" id="empty-state" hidden>
-        <p>No links match this view.</p>
+        <p role="status">No links match this view.</p>
+        <a id="accounts-link" href="/accounts/" hidden>Browse accounts <span class="ui-link-arrow" aria-hidden="true"></span></a>
         <button type="button" id="empty-reset">Clear search and filters</button>
         <button type="button" id="retry-load" hidden>Try again</button>
       </div>
@@ -94,6 +91,6 @@
       </li>
     </template>
 
-    <script src="assets/app.js"></script>
+    <script src="assets/app.js?v=20261225-links"></script>
   </body>
 </html>
