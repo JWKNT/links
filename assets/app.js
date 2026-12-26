@@ -14,6 +14,7 @@
     list: document.querySelector("#link-list"),
     empty: document.querySelector("#empty-state"),
     status: document.querySelector("#result-status"),
+    personal: document.querySelector(".personal-pages"),
     accounts: document.querySelector("#accounts-link"),
     pagination: document.querySelector("#pagination"),
     previous: document.querySelector("#previous-page"),
@@ -147,7 +148,7 @@
         : "No links match this view.";
       elements.emptyReset.hidden = state.links.length === 0;
       elements.controls.hidden = state.links.length === 0;
-      elements.accounts.hidden = state.links.length !== 0;
+      elements.personal.hidden = state.links.length !== 0;
 
       const options = document.createDocumentFragment();
       const counts = new Map();
@@ -163,7 +164,7 @@
       renderNow();
     } catch (error) {
       elements.status.hidden = true;
-      elements.accounts.hidden = true;
+      elements.personal.hidden = true;
       elements.empty.hidden = false;
       elements.empty.querySelector("p").textContent = `The link collection could not be loaded (${error.message}).`;
       elements.emptyReset.hidden = true;
