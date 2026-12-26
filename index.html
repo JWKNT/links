@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-matches">
+    <link rel="stylesheet" href="assets/styles.css?v=20261226-book">
   </head>
   <body>
     <a class="skip-link" href="#link-list">Skip to links</a>
@@ -66,7 +66,15 @@
           <path d="M78 23Q56 2 24 6L20 67Q51 64 78 84Q105 64 136 67L132 6Q100 2 78 23" fill="var(--paper)"/>
           <path d="M78 23V84M6 83Q38 76 70 91H86Q118 76 150 83"/>
           <path d="M106 8Q112 6 119 6L121 46L114 41L108 49Z" fill="var(--blue)" stroke="var(--blue)"/>
-          <path d="M28 22Q47 21 65 31M28 29Q47 28 65 38M27 36Q39 35 49 39" stroke="var(--line-strong)"/>
+          <g stroke="var(--line-strong)">
+            <path d="M28 46Q46 44 65 54M27 52Q46 50 65 60M27 58Q38 57 50 60"/>
+            <path d="M91 53Q111 45 128 46M91 59Q111 51 129 52M91 65Q100 61 113 60"/>
+          </g>
+          <g transform="rotate(10 46 30)" stroke-width="1.65">
+            <path d="M43 26l3-3a6 6 0 018.5 8.5l-4 4a6 6 0 01-8.5 0"/>
+            <path d="M49 34l-3 3a6 6 0 01-8.5-8.5l4-4a6 6 0 018.5 0"/>
+            <path d="M42 34l8-8" stroke="var(--blue)"/>
+          </g>
         </svg>
         <p role="status">No links match this view.</p>
         <nav class="personal-pages" aria-label="Personal pages" hidden>
@@ -106,10 +114,14 @@
       <li class="link-entry">
         <a class="link-title" rel="noreferrer"></a>
         <p class="link-description"></p>
-        <span class="link-host"></span>
+        <div class="link-source">
+          <span class="link-host"></span>
+          <button type="button" hidden>Copy link</button>
+          <span class="sr-only" role="status"></span>
+        </div>
       </li>
     </template>
 
-    <script src="assets/app.js?v=20261225-matches"></script>
+    <script src="assets/app.js?v=20261226-book"></script>
   </body>
 </html>

@@ -107,6 +107,26 @@
     highlight(anchor, link.title, terms);
     highlight(fragment.querySelector(".link-description"), link.description, terms);
     highlight(fragment.querySelector(".link-host"), link.host, terms);
+    const copy = fragment.querySelector(".link-source button");
+    const status = fragment.querySelector(".link-source [role=status]");
+    if (navigator.clipboard?.writeText) {
+      copy.hidden = false;
+      copy.setAttribute("aria-label", "Copy link to " + link.title);
+      let timer;
+      copy.addEventListener("click", async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(anchor.href);
+          copy.textContent = status.textContent = "Copied";
+        } catch {
+          copy.textContent = status.textContent = "Copy failed";
+        }
+        timer = setTimeout(() => {
+          copy.textContent = "Copy link";
+          status.textContent = "";
+        }, 2000);
+      });
+    }
     return fragment;
   }
 
