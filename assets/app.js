@@ -8,6 +8,7 @@
     retry: document.querySelector("#retry-load"),
     search: document.querySelector("#link-search"),
     category: document.querySelector("#category-select"),
+    source: document.querySelector("#source-select"),
     sort: document.querySelector("#sort-select"),
     reset: document.querySelector("#reset-controls"),
     emptyReset: document.querySelector("#empty-reset"),
@@ -24,7 +25,7 @@
     linkTemplate: document.querySelector("#link-template"),
   };
 
-  const state = { links: [], categories: [], query: "", category: "", sort: "document", page: 1 };
+  const state = { links: [], categories: [], query: "", category: "", source: "", sort: "document", page: 1 };
   let renderQueued = false;
 
   function normalize(value) {
@@ -48,6 +49,7 @@
 
   function visibleLinks(terms) {
     const matches = state.links.filter((link) => {
+      if (state.source && link.host !== state.source) return false;
       if (state.category && link.category !== state.category) return false;
       return terms.every((term) => link.search.includes(term));
     });
@@ -159,7 +161,7 @@
     elements.status.textContent = matches.length === 0
       ? "0 links"
       : `${matches.length.toLocaleString()} ${matches.length === 1 ? "link" : "links"}${matches.length > PAGE_SIZE ? ` · showing ${(start + 1).toLocaleString()}–${Math.min(start + PAGE_SIZE, matches.length).toLocaleString()}` : ""}`;
-    elements.reset.hidden = !state.query && !state.category && state.sort === "document";
+    elements.reset.hidden = !state.query && !state.category && !state.source && state.sort === "document";
 
     elements.pagination.hidden = pageCount <= 1;
     elements.previous.disabled = state.page <= 1;
@@ -176,13 +178,16 @@
 
   function resetControls() {
     state.query = "";
+    state.source = "";
     state.category = "";
     state.sort = "document";
     elements.search.value = "";
+    elements.source.value = "";
     elements.category.value = "";
     elements.sort.value = "document";
     window.JehlpUI?.enhance(elements.category);
     window.JehlpUI?.enhance(elements.sort);
+    window.JehlpUI?.enhance(elements.source);
     requestRender();
     elements.search.focus();
   }
@@ -217,6 +222,17 @@
         options.append(option);
       }
       elements.category.append(options);
+      const hosts = new Map();
+      for (const { host } of state.links) {
+        if (host) hosts.set(host, (hosts.get(host) || 0) + 1);
+      }
+      if (hosts.size > 1) {
+        const options = [...hosts].sort(([a], [b]) => collator.compare(a, b))
+          .map(([host, count]) => new Option(`${host} (${count.toLocaleString()})`, host));
+        elements.source.append(...options);
+        elements.source.closest("label").hidden = false;
+        window.JehlpUI?.enhance(elements.source);
+      }
       window.JehlpUI?.enhance(elements.category);
       renderNow();
     } catch (error) {
@@ -235,6 +251,10 @@
   });
   elements.category.addEventListener("change", () => {
     state.category = elements.category.value;
+    requestRender();
+  });
+  elements.source.addEventListener("change", () => {
+    state.source = elements.source.value;
     requestRender();
   });
   elements.sort.addEventListener("change", () => {

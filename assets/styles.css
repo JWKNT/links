@@ -229,3 +229,23 @@ a:focus-visible {
   vertical-align:-.04em;
 }
 @media print { .link-source button { display:none; } }
+
+@media (min-width: 52.01rem) {
+  .controls:has([for="source-select"]:not([hidden])) {
+    grid-template-columns: minmax(0,1.65fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) auto;
+  }
+  .controls :is(select, input) { min-width: 0; }
+  .link-source { border-left: 1px solid var(--line); padding-left: .75rem; }
+  .link-source button { margin-top: .25rem; }
+}
+@media (min-width:55rem) {
+  .empty-state:has(.personal-pages:not([hidden])) {
+    margin: clamp(.5rem, 5vh, 4rem) auto 0;
+    max-width: 62rem;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    border-bottom: 0;
+  }
+  .personal-pages { padding-left: 0; border-left: 0; border-block: 1px solid var(--line); }
+  .personal-pages a { padding-block: 1.6rem; }
+  .personal-pages small { text-wrap: pretty; }
+}
