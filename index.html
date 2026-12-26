@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-directory">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-book">
   </head>
   <body>
     <a class="skip-link" href="#link-list">Skip to links</a>
@@ -60,6 +60,14 @@
       <div id="link-list" tabindex="-1"></div>
 
       <div class="empty-state" id="empty-state" hidden>
+        <svg class="open-book" viewBox="0 0 156 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M77 22Q46 3 12 15L6 80Q43 72 71 88H85Q113 72 150 80L144 15Q110 3 79 22"/>
+          <path d="M78 23Q53 5 17 11L13 73Q49 67 78 84Q107 67 143 73L139 11Q103 5 78 23V84" fill="var(--paper)" stroke-width="1.7"/>
+          <path d="M78 23Q56 2 24 6L20 67Q51 64 78 84Q105 64 136 67L132 6Q100 2 78 23" fill="var(--paper)"/>
+          <path d="M78 23V84M6 83Q38 76 70 91H86Q118 76 150 83"/>
+          <path d="M106 8Q112 6 119 6L121 46L114 41L108 49Z" fill="var(--blue)" stroke="var(--blue)"/>
+          <path d="M28 22Q47 21 65 31M28 29Q47 28 65 38M27 36Q39 35 49 39" stroke="var(--line-strong)"/>
+        </svg>
         <p role="status">No links match this view.</p>
         <nav class="personal-pages" aria-label="Personal pages" hidden>
           <a id="accounts-link" href="/accounts/">
@@ -102,6 +110,6 @@
       </li>
     </template>
 
-    <script src="assets/app.js?v=20261225-directory"></script>
+    <script src="assets/app.js?v=20261225-book"></script>
   </body>
 </html>

@@ -142,7 +142,7 @@ a:focus-visible {
 
 /* Keep each category in view through long groups of notes. */
 @media (min-width:52.01rem) and (min-height:35rem) {
-  .link-group h2 { position:sticky; align-self:start; top:1.25rem; }
+  .link-group h2 { position:sticky; align-self:start; top:5.75rem; }
 }
 .link-shell .result-status, .link-shell .search-control kbd { font-size:var(--text-meta); }
 .empty-state:has(.personal-pages:not([hidden])) { border:0; padding-top:0; gap:1.5rem; }
@@ -167,3 +167,32 @@ a:focus-visible {
 .personal-pages a:is(:hover,:focus-visible) { color:var(--blue); }
 :root[data-theme="dark"] .personal-pages img { filter:invert(1); }
 @media (max-width:54rem) { .personal-pages {grid-template-columns:1fr;} .personal-pages a+a {border-top:none;} }
+
+@media (min-width:52.01rem) and (min-height:35rem) {
+  .controls { position:sticky; top:0; z-index:3; padding-block:.75rem; background:var(--paper); }
+  .link-title, #link-list { scroll-margin-top:6rem; }
+}
+.link-title::after {
+  content:"↗" / "";
+  display:inline-block;
+  color:var(--muted);
+  font:1rem/1 var(--ui);
+  margin-inline-start:.65rem;
+}
+
+/* The bookmark appears only when the collection is genuinely empty. */
+.open-book { display:none; }
+@media (min-width:55rem) {
+  .empty-state:has(.personal-pages:not([hidden])) {
+    display:grid;
+    grid-template-columns:minmax(7rem,11rem) minmax(0,.85fr) minmax(0,1.25fr);
+    align-items:center;
+    gap:clamp(1.5rem,3.5vw,3.5rem);
+    border-bottom:1px solid var(--line);
+    padding-block:.5rem 2rem;
+  }
+  .empty-state:has(.personal-pages:not([hidden])) .open-book { display:block; width:100%; }
+  .personal-pages { grid-template-columns:1fr; padding-left:2.25rem; border-left:1px solid var(--line); }
+  .personal-pages a { border:0; }
+  .personal-pages a + a { border-top:1px solid var(--line); }
+}
